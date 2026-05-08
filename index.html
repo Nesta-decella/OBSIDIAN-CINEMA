@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Obsidian Cinema - Pesan Tiket Bioskop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="logo">🎬 <span>OBSIDION CINEMA</span></div>
+    <h1 class="hero-title">Pesan Tiket<br/><em>Bioskop</em></h1>
+    <p class="hero-sub">Nikmati film favoritmu tanpa antri panjang.</p>
+  </header>
+
+  <main class="container">
+    <div class="card form-card">
+      <h2>Form Pemesanan</h2>
+
+      <div class="field">
+        <label for="nama">Nama Lengkap</label>
+        <input type="text" id="nama" placeholder="Masukkan nama lengkap" maxlength="30" />
+        <span class="char-count" id="charCount">0 / 30 karakter</span>
+      </div>
+
+      <!-- FILM CATEGORY TABS -->
+      <div class="field">
+        <label>Kategori Film</label>
+        <div class="film-tabs">
+          <button type="button" class="tab-btn active" data-tab="lokal">🇮🇩 Film Lokal</button>
+          <button type="button" class="tab-btn" data-tab="luar">🌍 Film Luar Negeri</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="film">Pilih Film</label>
+        <select id="film">
+          <option value="">-- Pilih Film --</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="jumlah">Jumlah Tiket</label>
+        <div class="qty-wrap">
+          <button type="button" id="btnMinus">−</button>
+          <input type="number" id="jumlah" value="1" min="1" max="10" readonly />
+          <button type="button" id="btnPlus">+</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="jadwal">Jadwal Tayang</label>
+        <select id="jadwal">
+          <option value="">-- Pilih Jadwal --</option>
+          <option value="10:00">10:00 WIB</option>
+          <option value="13:00">13:00 WIB</option>
+          <option value="16:00">16:00 WIB</option>
+          <option value="19:00">19:00 WIB</option>
+          <option value="21:30">21:30 WIB</option>
+          <option value="22:30">22:30 WIB</option>
+        </select>
+      </div>
+
+      <!-- PAYMENT METHOD -->
+      <div class="field">
+        <label>Metode Pembayaran</label>
+        <div class="payment-grid">
+
+          <div class="payment-group">
+            <div class="payment-group-label">💳 Transfer Bank</div>
+            <label class="payment-option">
+              <input type="radio" name="pembayaran" value="bca" />
+              <span class="payment-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Bank_Central_Asia.svg" alt="BCA" class="pay-logo" onerror="this.style.display='none'" />
+                <span class="pay-name">BCA</span>
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="pembayaran" value="mandiri" />
+              <span class="payment-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/Bank_Mandiri_logo_2016.svg" alt="Mandiri" class="pay-logo" onerror="this.style.display='none'" />
+                <span class="pay-name">Mandiri</span>
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="pembayaran" value="bni" />
+              <span class="payment-card">
+                <img src="https://upload.wikimedia.org/wikipedia/id/5/55/BNI_logo.svg" alt="BNI" class="pay-logo" onerror="this.style.display='none'" />
+                <span class="pay-name">BNI</span>
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="pembayaran" value="bri" />
+              <span class="payment-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/68/BANK_BRI_logo.svg" alt="BRI" class="pay-logo" onerror="this.style.display='none'" />
+                <span class="pay-name">BRI</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="payment-group">
+            <div class="payment-group-label">📱 E-Wallet</div>
+            <label class="payment-option">
+              <input type="radio" name="pembayaran" value="gopay" />
+              <span class="payment-card">
+                <span class="pay-emoji">💚</span>
+                <span class="pay-name">GoPay</span>
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="pembayaran" value="ovo" />
+              <span class="payment-card">
+                <span class="pay-emoji">💜</span>
+                <span class="pay-name">OVO</span>
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="pembayaran" value="dana" />
+              <span class="payment-card">
+                <span class="pay-emoji">🔵</span>
+                <span class="pay-name">DANA</span>
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="pembayaran" value="shopeepay" />
+              <span class="payment-card">
+                <span class="pay-emoji">🧡</span>
+                <span class="pay-name">ShopeePay</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="payment-group full-width">
+            <div class="payment-group-label">🏪 Lainnya</div>
+            <label class="payment-option">
+              <input type="radio" name="pembayaran" value="qris" />
+              <span class="payment-card">
+                <span class="pay-emoji">📲</span>
+                <span class="pay-name">QRIS</span>
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="pembayaran" value="tunai" />
+              <span class="payment-card">
+                <span class="pay-emoji">💵</span>
+                <span class="pay-name">Tunai (Kasir)</span>
+              </span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="pembayaran" value="indomaret" />
+              <span class="payment-card">
+                <span class="pay-emoji">🏪</span>
+                <span class="pay-name">Indomaret</span>
+              </span>
+            </label>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Total Pembayaran</label>
+        <div class="total-box" id="totalBox">Rp0</div>
+      </div>
+
+      <button type="button" id="btnPesan" class="btn-pesan">🎟 PESAN SEKARANG</button>
+      <p class="note">* Pastikan semua data sudah benar sebelum memesan.</p>
+    </div>
+
+    <!-- RINGKASAN -->
+    <div class="card summary-card" id="summaryCard">
+      <h2>🧾 Ringkasan Pesanan</h2>
+      <div class="summary-item"><span>Nama</span><strong id="sNama">—</strong></div>
+      <div class="summary-item"><span>Film</span><strong id="sFilm">—</strong></div>
+      <div class="summary-item"><span>Kategori</span><strong id="sKategori">—</strong></div>
+      <div class="summary-item"><span>Jadwal</span><strong id="sJadwal">—</strong></div>
+      <div class="summary-item"><span>Jumlah Tiket</span><strong id="sJumlah">—</strong></div>
+      <div class="summary-item"><span>Harga / Tiket</span><strong id="sHarga">—</strong></div>
+      <div class="summary-item"><span>Metode Bayar</span><strong id="sBayar">—</strong></div>
+      <div class="summary-item total-row"><span>Total</span><strong id="sTotal">—</strong></div>
+
+      <div class="info-box">
+        <p>ℹ️ Harga tiket belum termasuk biaya admin.</p>
+        <p>📌 Tiket yang sudah dipesan tidak dapat dibatalkan.</p>
+        <p>⏰ Harap datang 30 menit sebelum jadwal tayang.</p>
+      </div>
+
+      <div id="successMsg" class="success-msg" style="display:none">
+        ✅ Transaksi Berhasil! Tiket sudah dikirim ke email Anda.
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

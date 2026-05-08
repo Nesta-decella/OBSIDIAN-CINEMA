@@ -1,0 +1,368 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #0d0d14;
+  --surface: #14141f;
+  --card: #1a1a2e;
+  --accent: #e8c84a;
+  --accent2: #ff5e5b;
+  --text: #f0f0f0;
+  --muted: #888;
+  --border: rgba(232,200,74,0.2);
+  --radius: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0d0d14 0%, #1a1a2e 50%, #0d0d14 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 40px 60px 50px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(232,200,74,0.12) 0%, transparent 70%);
+  top: -100px; right: -50px;
+  pointer-events: none;
+}
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+.logo span { margin-left: 6px; }
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1;
+  letter-spacing: 2px;
+  color: var(--text);
+}
+.hero-title em { color: var(--accent); font-style: normal; }
+.hero-sub {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-top: 12px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* LAYOUT */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+@media (max-width: 700px) {
+  .container { grid-template-columns: 1fr; }
+  .hero { padding: 30px 24px 40px; }
+}
+
+/* CARD */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+.card h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* FIELDS */
+.field { margin-bottom: 20px; }
+.field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.field input[type="text"],
+.field select {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field input:focus,
+.field select:focus { border-color: var(--accent); }
+.field select option { background: var(--card); }
+
+.char-count {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* FILM TABS */
+.film-tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.tab-btn {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.tab-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.tab-btn.active {
+  background: rgba(232,200,74,0.12);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* QTY */
+.qty-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  width: fit-content;
+}
+.qty-wrap button {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 1.4rem;
+  width: 44px; height: 44px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.qty-wrap button:hover { background: rgba(232,200,74,0.1); }
+.qty-wrap input {
+  width: 60px;
+  text-align: center;
+  background: transparent;
+  border: none;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  color: var(--text);
+  font-size: 1rem;
+  font-family: 'DM Sans', sans-serif;
+  padding: 10px 0;
+}
+
+/* TOTAL */
+.total-box {
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+
+/* PAYMENT */
+.payment-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 4px;
+}
+.payment-group {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.payment-group-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.payment-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+.payment-group-label {
+  width: 100%;
+  flex-basis: 100%;
+}
+.payment-option {
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.payment-option input[type="radio"] {
+  display: none;
+}
+.payment-card {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1.5px solid rgba(232,200,74,0.15);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+  transition: all 0.18s;
+  min-width: 80px;
+  white-space: nowrap;
+}
+.payment-option:hover .payment-card {
+  border-color: rgba(232,200,74,0.5);
+  background: rgba(232,200,74,0.06);
+}
+.payment-option input[type="radio"]:checked + .payment-card {
+  border-color: var(--accent);
+  background: rgba(232,200,74,0.12);
+  color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(232,200,74,0.12);
+}
+.pay-logo {
+  height: 18px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+}
+.payment-option input[type="radio"]:checked + .payment-card .pay-logo {
+  filter: brightness(0) saturate(100%) invert(80%) sepia(60%) saturate(500%) hue-rotate(0deg);
+  opacity: 1;
+}
+.pay-emoji { font-size: 1rem; line-height: 1; }
+.pay-name { font-size: 0.82rem; }
+
+/* BTN */
+.btn-pesan {
+  width: 100%;
+  background: var(--accent);
+  color: #0d0d14;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+  box-shadow: 0 4px 24px rgba(232,200,74,0.25);
+}
+.btn-pesan:hover {
+  background: #f0d460;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(232,200,74,0.4);
+}
+.btn-pesan:active { transform: translateY(0); }
+
+.note {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* SUMMARY */
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 0.9rem;
+}
+.summary-item span { color: var(--muted); }
+.summary-item strong { color: var(--text); text-align: right; max-width: 60%; }
+
+.total-row {
+  border-top: 1px solid var(--border);
+  border-bottom: none;
+  margin-top: 4px;
+  padding-top: 16px;
+}
+.total-row span { font-weight: 600; color: var(--text); font-size: 1rem; }
+.total-row strong {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+
+.info-box {
+  background: rgba(232,200,74,0.06);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 20px;
+}
+.info-box p {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+.info-box p:last-child { margin-bottom: 0; }
+
+.success-msg {
+  background: rgba(72,199,116,0.15);
+  border: 1px solid rgba(72,199,116,0.4);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: #48c774;
+  font-size: 0.88rem;
+  margin-top: 20px;
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
